@@ -22,9 +22,9 @@ p{margin:.4em 0 .9em}
 /* Thanh trên */
 .top{position:sticky;top:0;z-index:50;background:rgba(7,14,28,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:14px;height:58px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.brand{flex:none;white-space:nowrap;display:flex;align-items:center;gap:10px;font-weight:800;color:var(--ink);text-decoration:none;letter-spacing:.02em}
 .brand b{color:var(--gold)}
-.logo{width:44px;height:44px;display:block;flex:none}
+.logo{width:44px;height:44px;flex:none}
 .top nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
 .top nav a{color:var(--sub);text-decoration:none;padding:6px 10px;border-radius:9px;font-size:14px}
 .top nav a:hover,.top nav a.on{background:var(--sel);color:var(--ink)}
@@ -206,7 +206,7 @@ mark{background:rgba(255,212,92,.35);color:var(--ink);border-radius:3px;padding:
 .pn a{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;text-decoration:none;color:var(--ink)}
 .pn a small{display:block;color:var(--sub)}
 .pn a.r{text-align:right}
-@media(max-width:640px){.top nav .cong-nut{order:-1}.top .wrap{gap:8px}.brand span{font-size:14px}.top nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.top nav a{padding:6px 7px;font-size:13px;white-space:nowrap}section.blk{padding:18px 14px}ol.steps>li{padding-left:40px}}
+@media(max-width:640px){.top nav .cong-nut{order:-1}.top .wrap{gap:8px}.brand{gap:7px}.brand span{font-size:14px;line-height:1.25}.brand b{display:block}.top nav{min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.top nav a{padding:6px 7px;font-size:13px;white-space:nowrap}section.blk{padding:18px 14px}ol.steps>li{padding-left:40px}}
 footer{border-top:1px solid var(--line);color:var(--sub);font-size:13px;padding:24px 0 40px}
 @media print{.top,.toc,.copy,.labbox button{display:none}body{background:#fff;color:#000}section.blk{break-inside:avoid;background:#fff;border-color:#999}}
 
