@@ -24,7 +24,7 @@ p{margin:.4em 0 .9em}
 .top .wrap{display:flex;align-items:center;gap:14px;height:58px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--ink);text-decoration:none;letter-spacing:.02em}
 .brand b{color:var(--gold)}
-.logo{width:30px;height:30px}
+.logo{width:44px;height:44px;display:block;flex:none}
 .top nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
 .top nav a{color:var(--sub);text-decoration:none;padding:6px 10px;border-radius:9px;font-size:14px}
 .top nav a:hover,.top nav a.on{background:var(--sel);color:var(--ink)}
