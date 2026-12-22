@@ -1,0 +1,231 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bài test đầu vào — Khoá AI Agent SPAI</title>
+<meta name="description" content="Bài test 10 phút trước khoá AI Agent 5 buổi, để giảng viên chuẩn bị bài đúng trình độ của bạn."><meta name="robots" content="noindex"><script>/* BẢN THỬ trang đăng ký: chặn mọi lệnh gọi máy chủ thật, trả dữ liệu giả ngay trong trình duyệt.
+   Không ghi Sheet, không gửi email, không có số tài khoản. Chỉ sinh-ban-thu.py nhúng tệp này; bản chính không dùng. */
+(function(){
+  var that=window.fetch.bind(window),DB="spaiThu:dk",tu=function(n){return new Date(Date.now()+(7*36e5)+n*864e5).toISOString().slice(0,10)};
+  function tra(o){return new Promise(function(r){setTimeout(function(){r(new Response(JSON.stringify(o),{headers:{"Content-Type":"application/json"}}))},350)})}
+  window.fetch=function(u,o){
+    u=String(u&&u.url||u);if(u.indexOf("may-chu-gia")<0)return that(u,o);
+    if(!o||o.method!=="POST"){var q=new URL(u,location.href).searchParams,a=q.get("action");
+      if(a==="lich5"){var cuoi=new Date(tu(42)+"T00:00:00Z");cuoi.setUTCMonth(cuoi.getUTCMonth()+1);
+        return tra({ok:true,gia:{CN:3500000,DN:7300000},gio:["21:00","23:00"],tu:tu(1),den:tu(42),cuoi:cuoi.toISOString().slice(0,10),kin:[tu(3),tu(7),tu(12)]})}
+      if(a==="status"){var d=JSON.parse(localStorage.getItem(DB)||"{}");return tra({ok:true,status:d.bao&&Date.now()-d.bao>5000?"PAID":"PENDING"})}
+      return tra({ok:false,error:"Bản thử không có chức năng này"})}
+    var b=JSON.parse(o.body),duoi=String(Math.floor(Math.random()*9000)+1000);
+    if(b.action==="test")return tra({ok:true,ma:"T"+tu(0).replace(/-/g,"").slice(2)+"120000"+duoi.slice(2)});
+    if(b.action==="dangky"){localStorage.setItem(DB,"{}");return tra({ok:true,id:"SP"+tu(0).replace(/-/g,"").slice(2)+"120000-"+duoi,memo:"BAN THU",fee:b.loai==="DN"?7300000:3500000,goi:"AI5",loai:b.loai,soNguoi:b.soNguoi,buoi:b.buoi,at:Date.now()})}
+    if(b.action==="paid"){localStorage.setItem(DB,JSON.stringify({bao:Date.now()}));return tra({ok:true,status:"PENDING"})}
+    return tra({ok:false,error:"Bản thử không có chức năng này"})};
+  document.addEventListener("DOMContentLoaded",function(){var d=document.createElement("div");
+    d.style.cssText="position:sticky;top:0;z-index:99;background:#FF8A7A;color:#070E1C;font:700 14px/1.4 sans-serif;padding:8px 12px;text-align:center";
+    d.textContent="BẢN THỬ: không gửi dữ liệu, KHÔNG chuyển tiền thật.";document.body.prepend(d)});
+})();
+</script></head><body><style>
+/* Cùng bộ màu với trang thư mời: nền xanh đêm theo logo SPAI (#070E1C), chữ sáng, điểm nhấn vàng, khung điện thoại 440px */
+:root{--bg:#070E1C;--bg2:#0B1A33;--card:#0F1F3A;--ink:#F1F4FA;--ink2:#A9B6CC;--gold:#FFD45C;--gold2:#FFD45C;--line:#2E4470;--ok:#6AF7E8;--warn:#FF8A7A;
+--btn-bg:#FFD45C;--btn-fg:#070E1C;--soft:#0B1A33;--hl:#182B4D;
+--f:"Times New Roman",Times,"Liberation Serif",serif;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{background:var(--bg)}
+body{margin:0;color:var(--ink);font-family:var(--f);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.page{max-width:440px;margin:0 auto;padding:0 16px 40px;background:linear-gradient(180deg,var(--bg2),var(--bg) 340px);min-height:100vh}
+@media (min-width:520px){body{background:radial-gradient(ellipse at top,#0E1B33,#04070E)}.page{box-shadow:0 0 0 1px var(--line),0 30px 80px rgba(0,0,0,.5);margin-block:24px;min-height:0}}
+h1,h2,h3{margin:0;font-weight:700;text-wrap:balance}h1{font-size:30px;line-height:1.1}h2{font-size:23px;line-height:1.2}h3{font-size:18px}
+p{margin:0}a{color:var(--gold)}
+.cap{font-size:12.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.top{display:flex;justify-content:space-between;align-items:center;padding-block:14px;border-bottom:1px solid var(--line);font-size:13px;letter-spacing:.14em}
+.box{border:1px solid var(--line);background:var(--card);border-radius:2px;padding:14px}
+.stack{display:grid;gap:14px;padding-block:20px}
+.muted{color:var(--ink2);font-size:15.5px}
+.bar{height:6px;border:1px solid var(--line);background:var(--card);margin-top:14px}.bar i{display:block;height:100%;background:var(--gold2);width:0;transition:width .3s}
+.q{display:grid;gap:8px;padding-block:14px;border-top:1px solid rgba(241,244,250,.12)}.q:first-of-type{border-top:0}
+.q .t{font-weight:700}.q.err .t{color:var(--warn)}
+.opts{display:grid;gap:6px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);background:var(--soft);padding:10px 12px;border-radius:2px;cursor:pointer;font-size:16px;line-height:1.35;min-height:44px}
+.opt input{margin:3px 0 0;accent-color:var(--gold);flex:none;width:18px;height:18px}
+.opt:has(input:checked){border-color:var(--gold2);background:var(--hl);box-shadow:inset 3px 0 0 var(--gold2)}
+textarea,input[type=text]{width:100%;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:2px;padding:10px;background:var(--soft);color:var(--ink)}
+textarea{min-height:170px;resize:vertical}
+.nav{display:flex;gap:10px;margin-top:6px}
+button{font:inherit;font-size:17px;border:1px solid var(--line);border-radius:2px;padding:12px 16px;cursor:pointer;min-height:48px}
+.pri{flex:1;background:var(--btn-bg);color:var(--btn-fg);border-color:var(--btn-bg)}
+.pri:disabled{opacity:.6;cursor:default}.sec{background:transparent;color:var(--ink)}
+button:focus-visible,.opt:focus-within{outline:2px solid var(--gold2);outline-offset:2px}
+.loi{color:var(--warn);font-size:15px}
+.kq{text-align:center;display:grid;gap:8px;padding:20px 14px}
+.kq .goi{font-size:44px;line-height:1;letter-spacing:.04em;color:var(--gold)}
+.kq .ten{font-size:20px;font-weight:700}
+.diem{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.diem div{border:1px solid var(--line);background:var(--soft);padding:8px 4px}.diem b{display:block;font-size:22px}.diem span{font-size:12.5px;color:var(--ink2)}
+.goi-list{display:grid;gap:10px}
+.g{border:1px solid var(--line);background:var(--soft);padding:12px}.g.chon{border:2px solid var(--gold2);background:var(--hl)}
+.g .gia{font-size:15px;color:var(--ink2)}.g .gia s{opacity:.7}.g .gia b{color:var(--ink)}
+ul{margin:0;padding-left:20px}li{margin:2px 0}
+.ok{color:var(--ok)}
+.foot{margin-top:24px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--ink2);text-align:center}
+</style>
+<div class="page">
+  <div class="top"><b>SPAI · ĐÀO TẠO AI AGENT</b><span>Bài test đầu vào</span></div>
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+  <main id="man"></main>
+  <div class="foot">Câu trả lời chỉ lưu trên máy của bạn. Kết quả chỉ được gửi về SPAI khi bạn bấm "Gửi kết quả cho giảng viên".<br>© Công ty TNHH Giải Pháp Công Nghệ SPAI</div>
+</div>
+<script>
+/* ===== CẤU HÌNH — sửa ở đây =====
+   Từ 22/12/2026 chỉ còn một khoá 5 buổi: bài test dùng để giảng viên chuẩn bị bài, không bắt buộc, không chặn đăng ký.
+   Ngưỡng điểm 8 / 12 / 18 (duyệt 07/12/2026) giữ nguyên, nay dùng để xác định trình độ thay cho tên gói. */
+const CFG={
+  API_URL:"may-chu-gia",       // URL /exec của apps-script/spai-dao-tao.gs; để trống = ẩn nút gửi, chỉ còn nút chép
+  P1_TOI_THIEU:8,   // Phần 1 dưới mức này -> Mới bắt đầu
+  TONG_TOI_THIEU:12,// tổng dưới mức này -> Mới bắt đầu
+  TONG_CAO:18,      // tổng từ mức này -> Đã tự động hoá
+  TRINH_DO:{          // tên phải trùng TRINH_DO trong Apps Script
+    "Mới bắt đầu":"Giảng viên đi chậm ở thao tác máy tính và câu lệnh, làm mẫu từng bước trước khi bạn tự làm.",
+    "Đã quen dùng AI":"Giảng viên đi nhanh phần làm quen, dành thời gian cho trợ lý riêng và quy trình trên việc thật của bạn.",
+    "Đã tự động hoá":"Giảng viên dành nhiều thời gian hơn cho nối công cụ, người duyệt, máy chủ và đội nhiều agent."
+  }
+};
+const MUC=["Chưa từng","Làm được nhưng phải hỏi","Tự làm thành thạo"];
+const P1=["Tạo thư mục, đổi tên, tìm lại tệp vừa tải về trên máy tính","Cài một ứng dụng mới trên máy tính (không phải điện thoại)","Đăng nhập Gmail / Google Drive trên máy tính, chia sẻ tệp cho người khác","Sao chép – dán giữa các ứng dụng, chụp màn hình gửi qua Zalo","Dùng Google Sheets / Excel: nhập dữ liệu, lọc, tính tổng","Gõ tiếng Việt có dấu nhanh trên máy tính"];
+const P2=["Dùng ChatGPT / Claude / Gemini hằng tuần cho công việc","Viết yêu cầu cho AI có bối cảnh, ví dụ và định dạng đầu ra","Tải tệp (PDF, Excel, ảnh) lên AI để phân tích","Đã dùng Project / GPTs / Gem hoặc lưu hướng dẫn riêng cho AI","Đã nối AI với công cụ khác (Drive, Gmail, Zapier, n8n, MCP…)","Đã dùng Terminal / dòng lệnh, hoặc Claude Code / Cursor","Biết GitHub ở mức tạo kho, đẩy tệp lên","Đã dựng một quy trình tự động chạy thật (dù nhỏ)"];
+const P3=[
+  {id:"choai",t:"Bạn học cho ai?",o:["Bản thân","Công việc cá nhân / hộ kinh doanh","Một bộ phận trong doanh nghiệp","Nhiều bộ phận / cả doanh nghiệp"]},
+  {id:"viec",t:"Bạn đã có dự án / công việc thật muốn AI làm chưa?",o:["Chưa","Có ý tưởng","Có việc cụ thể, có dữ liệu"]},
+  {id:"phoihop",t:"Việc đó cần mấy người / bộ phận phối hợp?",o:["1","2–3","Trên 3"]},
+  {id:"dihoc",t:"Bạn đi học thế nào?",o:["Một mình","Nhóm 2–5 người cùng đơn vị","Muốn kèm 1-1"]},
+  {id:"thietbi",t:"Thiết bị bạn mang theo khi học?",o:["Chỉ điện thoại","Laptop Windows","MacBook"]}
+];
+const BUOC=["gioi-thieu","p1","p2","thuc-hanh","p3","ket-qua"];
+const KHOA="spai-test-xep-lop-v1";
+const MOI=()=>({b:0,ten:"",lienhe:"",p1:{},p2:{},prompt:"",p3:{},muctieu:"",daGui:""});
+let S=Object.assign(MOI(),JSON.parse(localStorage.getItem(KHOA)||"null")||{});
+const sdt=v=>{let p=String(v||"").replace(/\D/g,"");if(/^84\d{9,10}$/.test(p))p="0"+p.slice(2);return p};
+const sdtHopLe=v=>!v||/^0\d{9,10}$/.test(sdt(v));
+const luu=()=>localStorage.setItem(KHOA,JSON.stringify(S));
+const $=s=>document.querySelector(s);
+const tien=n=>n.toLocaleString("vi-VN")+" đ";
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* Câu thực hành: chấm SƠ BỘ tự động 0–4, giảng viên chấm lại */
+function chamPrompt(t){
+  const s=(t||"").toLowerCase(),d={};
+  d.vaitro=/(bạn là|đóng vai|vai trò|hãy là|với tư cách|chuyên gia|trợ lý)/.test(s);
+  d.boicanh=s.length>=150||/(bối cảnh|tôi đang|tôi là|công ty|cửa hàng|khách hàng|dữ liệu|hiện nay|mục tiêu)/.test(s);
+  d.tieuchi=/(tiêu chí|yêu cầu|phải|không được|tránh|đạt|kiểm tra|xong khi|lưu ý|giới hạn)/.test(s);
+  d.dinhdang=/(định dạng|bảng|gạch đầu dòng|liệt kê|json|markdown|tiêu đề|độ dài|trình bày|\d+\s*(từ|chữ|dòng|đoạn|ý|câu))/.test(s);
+  return {diem:Object.values(d).filter(Boolean).length,d};
+}
+const tong=o=>Object.values(o).reduce((a,b)=>a+Number(b),0);
+function ketQua(){
+  const d1=tong(S.p1),d2=tong(S.p2),dt=chamPrompt(S.prompt).diem,T=d1+d2+dt;
+  const goi=d1<CFG.P1_TOI_THIEU||T<CFG.TONG_TOI_THIEU?"Mới bắt đầu":T>=CFG.TONG_CAO?"Đã tự động hoá":"Đã quen dùng AI",ly=[];
+  if(S.p3.thietbi==="0")ly.push("Bạn cần một laptop. Từ Buổi 3 lớp dùng Terminal, Git và Claude Code, điện thoại không làm được.");
+  else ly.push("Sạc đầy laptop và mang theo sạc. Giảng viên giúp cài phần mềm trước buổi học.");
+  if(d1<CFG.P1_TOI_THIEU)ly.push("Tập trước việc tạo thư mục, tải tệp về và tìm lại tệp trên máy tính.");
+  if(S.p3.viec!=="2")ly.push("Chọn một việc bạn làm lặp lại hằng tuần, có dữ liệu thật. Buổi 1 dùng ngay việc này.");
+  else ly.push("Mang theo dữ liệu của việc bạn đã chọn, bỏ tên và số điện thoại khách trước khi đưa lên AI.");
+  const loai=S.p3.dihoc==="1"||+S.p3.choai>=2?"DN":"CN";
+  return {d1,d2,dt,T,goi,ly,loai};
+}
+
+function cauChamDiem(phan,ds){
+  return ds.map((t,i)=>`<div class="q" id="q-${phan}-${i}"><div class="t">${i+1}. ${t}</div><div class="opts">${
+    MUC.map((m,v)=>`<label class="opt"><input type="radio" name="${phan}-${i}" value="${v}" ${S[phan][i]==String(v)?"checked":""}><span>${m}</span></label>`).join("")}</div></div>`).join("");
+}
+function veBuoc(){
+  const b=BUOC[S.b];$("#bar").style.width=(S.b/(BUOC.length-1)*100)+"%";
+  let h="";
+  if(b==="gioi-thieu")h=`<div class="stack"><p class="cap">10 phút · 4 phần</p><h1>Bạn đang ở đâu với AI?</h1>
+    <p class="muted">Trả lời thật lòng để giảng viên chuẩn bị bài đúng trình độ của bạn. Không có đáp án đúng sai, trả lời "chưa từng" cũng hoàn toàn bình thường.</p>
+    <div class="box"><ul><li>Phần 1 — Kỹ năng máy tính (6 câu)</li><li>Phần 2 — Kinh nghiệm AI & tự động hoá (8 câu)</li><li>Phần 3 — Câu thực hành: viết một yêu cầu giao việc cho AI</li><li>Phần 4 — Mục tiêu học (6 câu)</li></ul></div>
+    <label class="muted" for="ten">Tên của bạn (không bắt buộc, chỉ hiện trong kết quả để gửi giảng viên)</label><input type="text" id="ten" value="${esc(S.ten)}" autocomplete="name">
+    <label class="muted" for="lienhe">Số điện thoại / Zalo (không bắt buộc, để giảng viên ghép kết quả với đăng ký của bạn)</label><input type="text" id="lienhe" value="${esc(S.lienhe)}" inputmode="tel" autocomplete="tel">
+    <p class="loi" id="loi" hidden></p>
+    <div class="nav"><button class="pri" data-di="1">Bắt đầu</button></div></div>`;
+  if(b==="p1")h=`<div class="stack"><p class="cap">Phần 1 / 4</p><h2>Kỹ năng máy tính</h2><p class="muted">Bạn làm những việc sau đến mức nào?</p>${cauChamDiem("p1",P1)}${dieuHuong()}</div>`;
+  if(b==="p2")h=`<div class="stack"><p class="cap">Phần 2 / 4</p><h2>Kinh nghiệm AI & tự động hoá</h2>${cauChamDiem("p2",P2)}${dieuHuong()}</div>`;
+  if(b==="thuc-hanh")h=`<div class="stack"><p class="cap">Phần 3 / 4</p><h2>Câu thực hành</h2>
+    <p class="muted">Chọn một việc thật trong công việc của bạn. Viết đúng đoạn bạn sẽ gửi cho ChatGPT / Claude để giao việc đó. Viết bao nhiêu cũng được, chưa biết viết thì ghi ngắn gọn.</p>
+    <div class="q" id="q-prompt"><textarea id="prompt" placeholder="Ví dụ: Viết giúp tôi bài đăng Facebook…">${esc(S.prompt)}</textarea></div>${dieuHuong()}</div>`;
+  if(b==="p3")h=`<div class="stack"><p class="cap">Phần 4 / 4</p><h2>Mục tiêu học</h2>${
+    P3.map((c,i)=>`<div class="q" id="q-p3-${c.id}"><div class="t">${i+1}. ${c.t}</div><div class="opts">${
+      c.o.map((m,v)=>`<label class="opt"><input type="radio" name="p3-${c.id}" value="${v}" ${S.p3[c.id]==String(v)?"checked":""}><span>${m}</span></label>`).join("")}</div></div>`).join("")}
+    <div class="q"><div class="t">6. Sau 1 tháng, bạn muốn tự tay làm được gì? <span class="muted">(không bắt buộc)</span></div><input type="text" id="muctieu" value="${esc(S.muctieu)}"></div>${dieuHuong("Xem kết quả")}</div>`;
+  if(b==="ket-qua")h=veKetQua();
+  $("#man").innerHTML=h;scrollTo(0,0);
+}
+const dieuHuong=(chu="Tiếp")=>`<p class="loi" id="loi" hidden></p><div class="nav"><button class="sec" data-di="-1">Quay lại</button><button class="pri" data-di="1">${chu}</button></div>`;
+
+function veKetQua(){
+  const k=ketQua();
+  return `<div class="stack"><p class="cap">Kết quả${S.ten?" · "+esc(S.ten):""}</p>
+  <div class="box kq"><span class="muted">Trình độ hiện tại</span><div class="ten" style="font-size:30px;line-height:1.15;color:var(--gold)">${k.goi}</div><p class="muted">${CFG.TRINH_DO[k.goi]}</p></div>
+  <div class="diem"><div><b>${k.d1}/12</b><span>Máy tính</span></div><div><b>${k.d2}/16</b><span>AI & tự động</span></div><div><b>${k.dt}/4</b><span>Thực hành*</span></div></div>
+  <p class="muted">Tổng điểm năng lực: <b>${k.T}/32</b>. *Câu thực hành được chấm sơ bộ tự động, giảng viên sẽ chấm lại.</p>
+  <div class="box"><h3>Bạn chuẩn bị trước buổi 1</h3><ul>${k.ly.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+  <div class="box"><h3>Khoá AI Agent 5 buổi</h3><p class="muted">Mọi trình độ học cùng một khoá: 5 buổi, mỗi buổi 120 phút, trong một tháng vào ngày bạn chọn.</p>
+  <ul><li>Cá nhân: <b>3.500.000đ</b></li><li>Doanh nghiệp, tối đa 5 người: <b>7.300.000đ</b></li></ul><p class="muted" style="font-size:14.5px">Học phí cả khoá, chưa gồm VAT.</p></div>
+  ${CFG.API_URL?`<div class="nav"><button class="pri" id="dangky">Đăng ký khoá học</button></div>
+  <p class="muted" style="font-size:14.5px">Kết quả test được gửi kèm để giảng viên chuẩn bị bài.</p>`:""}
+  <p class="muted">Đã đăng ký rồi, hoặc muốn được tư vấn trước:</p>
+  ${CFG.API_URL?`<input type="text" name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+  <div class="nav"><button class="sec" id="gui" ${S.daGui?"disabled":""}>${S.daGui?"Đã gửi kết quả":"Gửi kết quả cho giảng viên"}</button></div>
+  <p id="trangthai" class="${S.daGui?"ok":"muted"}">${S.daGui?`Đã gửi · mã ${esc(S.daGui)}. Giảng viên sẽ dùng kết quả này để chuẩn bị bài${S.lienhe?" cho số "+esc(S.lienhe):""}.`:S.lienhe?"":"Bạn chưa để lại số điện thoại. Giảng viên chỉ liên hệ được nếu bạn gửi kèm kết quả qua Zalo."}</p>`:""}
+  <div class="nav"><button class="${CFG.API_URL?"sec":"pri"}" id="chep">Sao chép kết quả</button></div><p class="ok" id="dachep" hidden>Đã chép — dán vào tin nhắn Zalo gửi giảng viên.</p>
+  <div class="nav"><button class="sec" data-di="-1">Sửa câu trả lời</button><button class="sec" id="lamlai">Làm lại từ đầu</button></div></div>`;
+}
+function vanBanKetQua(){
+  const k=ketQua(),p3=P3.map(c=>`- ${c.t} ${c.o[S.p3[c.id]]}`).join("\n");
+  return `KẾT QUẢ TEST ĐẦU VÀO — SPAI\n${S.ten?"Tên: "+S.ten+"\n":""}${S.lienhe?"SĐT/Zalo: "+sdt(S.lienhe)+"\n":""}Trình độ: ${k.goi}\nĐiểm: máy tính ${k.d1}/12 · AI ${k.d2}/16 · thực hành ${k.dt}/4 (sơ bộ) · tổng ${k.T}/32\n${p3}\n${S.muctieu?"- Mục tiêu: "+S.muctieu+"\n":""}- Câu thực hành:\n${S.prompt}`;
+}
+function thuThap(){ // đọc ô đang hiện vào S, trả về danh sách câu chưa trả lời
+  const b=BUOC[S.b],thieu=[];
+  if(b==="gioi-thieu"){S.ten=$("#ten").value.trim();S.lienhe=$("#lienhe").value.trim();if(!sdtHopLe(S.lienhe))thieu.push("lienhe");else S.lienhe=sdt(S.lienhe)}
+  if(b==="p1"||b==="p2"){const ds=b==="p1"?P1:P2;ds.forEach((_,i)=>{const r=document.querySelector(`input[name="${b}-${i}"]:checked`);if(r)S[b][i]=r.value;else thieu.push(`q-${b}-${i}`)})}
+  if(b==="thuc-hanh"){S.prompt=$("#prompt").value.trim();if(S.prompt.length<10)thieu.push("q-prompt")}
+  if(b==="p3"){P3.forEach(c=>{const r=document.querySelector(`input[name="p3-${c.id}"]:checked`);if(r)S.p3[c.id]=r.value;else thieu.push(`q-p3-${c.id}`)});S.muctieu=$("#muctieu").value.trim()}
+  if(thieu.length===0&&b!=="gioi-thieu")S.daGui="";
+  luu();return thieu;
+}
+/* Đăng ký học: gửi kết quả test trước, rồi sang /dang-ky/ mang theo SĐT + mã test để máy chủ ghép hai bên */
+async function dangKyHoc(){
+  const nut=$("#dangky"),k=ketQua();
+  if(!S.daGui){nut.disabled=true;nut.textContent="Đang gửi kết quả test…";await guiKetQua();
+    if(!S.daGui){const n=$("#dangky");if(n){n.disabled=false;n.textContent="Đăng ký khoá học"}return}}
+  location.href="../dang-ky/?"+new URLSearchParams({sdt:S.lienhe?sdt(S.lienhe):"",ma:S.daGui,loai:k.loai});
+}
+async function guiKetQua(){
+  const nut=$("#gui"),tt=$("#trangthai"),k=ketQua();
+  nut.disabled=true;nut.textContent="Đang gửi…";tt.className="muted";tt.textContent="";
+  const du={action:"test",ten:S.ten,lienhe:sdt(S.lienhe),goi:k.goi,p1:S.p1,p2:S.p2,dt:k.dt,prompt:S.prompt,p3:S.p3,muctieu:S.muctieu,website:$("#website").value};
+  try{
+    let r;try{r=await(await fetch(CFG.API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(du)})).json()}
+    catch(x){throw new Error("mất kết nối hoặc máy chủ đang bận")}
+    if(!r.ok)throw new Error(r.error||"máy chủ từ chối");
+    S.daGui=r.ma||"đã nhận";luu();veBuoc();
+  }catch(e){
+    nut.disabled=false;nut.textContent="Gửi lại";tt.className="loi";
+    tt.textContent="Chưa gửi được ("+e.message+"). Bấm Gửi lại, hoặc bấm Sao chép kết quả rồi gửi qua Zalo.";
+  }
+}
+document.addEventListener("click",e=>{
+  const n=e.target.closest("[data-di]");
+  if(n){const di=+n.dataset.di;
+    if(di>0&&BUOC[S.b]!=="ket-qua"){const thieu=thuThap();
+      document.querySelectorAll(".q.err").forEach(x=>x.classList.remove("err"));
+      if(thieu.length){thieu.forEach(id=>document.getElementById(id)?.classList.add("err"));const l=$("#loi");
+        l.textContent=BUOC[S.b]==="thuc-hanh"?"Hãy viết ít nhất một câu giao việc cho AI.":BUOC[S.b]==="gioi-thieu"?"Số điện thoại chưa đúng (10–11 số, bắt đầu bằng 0). Bỏ trống cũng được.":`Còn ${thieu.length} câu chưa trả lời (tô đỏ).`;l.hidden=false;
+        document.getElementById(thieu[0]).scrollIntoView({behavior:"smooth",block:"center"});return}}
+    else if(BUOC[S.b]!=="ket-qua"&&BUOC[S.b]!=="gioi-thieu")thuThap();
+    S.b=Math.max(0,Math.min(BUOC.length-1,S.b+di));luu();veBuoc();return}
+  if(e.target.id==="chep"){const t=vanBanKetQua();
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(()=>{const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove()})
+      .finally(()=>{$("#dachep").hidden=false});}
+  if(e.target.id==="lamlai"){localStorage.removeItem(KHOA);S=MOI();veBuoc()}
+  if(e.target.id==="gui")guiKetQua();
+  if(e.target.id==="dangky")dangKyHoc();
+});
+document.addEventListener("change",e=>{const q=e.target.closest(".q");if(q)q.classList.remove("err")});
+veBuoc();
+</script></body></html>

@@ -1,0 +1,353 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>SPAI — Khoá AI Agent 5 buổi cho cá nhân và doanh nghiệp</title>
+<link rel="icon" type="image/svg+xml" href="assets/spai-logo.svg">
+<meta name="description" content="Khoá AI Agent 5 buổi của SPAI, học online trong một tháng vào ngày bạn chọn: từ câu lệnh đầu tiên đến hệ thống chạy thật, rồi vào Thế giới OPC."><meta name="robots" content="noindex"><script>/* BẢN THỬ trang đăng ký: chặn mọi lệnh gọi máy chủ thật, trả dữ liệu giả ngay trong trình duyệt.
+   Không ghi Sheet, không gửi email, không có số tài khoản. Chỉ sinh-ban-thu.py nhúng tệp này; bản chính không dùng. */
+(function(){
+  var that=window.fetch.bind(window),DB="spaiThu:dk",tu=function(n){return new Date(Date.now()+(7*36e5)+n*864e5).toISOString().slice(0,10)};
+  function tra(o){return new Promise(function(r){setTimeout(function(){r(new Response(JSON.stringify(o),{headers:{"Content-Type":"application/json"}}))},350)})}
+  window.fetch=function(u,o){
+    u=String(u&&u.url||u);if(u.indexOf("may-chu-gia")<0)return that(u,o);
+    if(!o||o.method!=="POST"){var q=new URL(u,location.href).searchParams,a=q.get("action");
+      if(a==="lich5"){var cuoi=new Date(tu(42)+"T00:00:00Z");cuoi.setUTCMonth(cuoi.getUTCMonth()+1);
+        return tra({ok:true,gia:{CN:3500000,DN:7300000},gio:["21:00","23:00"],tu:tu(1),den:tu(42),cuoi:cuoi.toISOString().slice(0,10),kin:[tu(3),tu(7),tu(12)]})}
+      if(a==="status"){var d=JSON.parse(localStorage.getItem(DB)||"{}");return tra({ok:true,status:d.bao&&Date.now()-d.bao>5000?"PAID":"PENDING"})}
+      return tra({ok:false,error:"Bản thử không có chức năng này"})}
+    var b=JSON.parse(o.body),duoi=String(Math.floor(Math.random()*9000)+1000);
+    if(b.action==="test")return tra({ok:true,ma:"T"+tu(0).replace(/-/g,"").slice(2)+"120000"+duoi.slice(2)});
+    if(b.action==="dangky"){localStorage.setItem(DB,"{}");return tra({ok:true,id:"SP"+tu(0).replace(/-/g,"").slice(2)+"120000-"+duoi,memo:"BAN THU",fee:b.loai==="DN"?7300000:3500000,goi:"AI5",loai:b.loai,soNguoi:b.soNguoi,buoi:b.buoi,at:Date.now()})}
+    if(b.action==="paid"){localStorage.setItem(DB,JSON.stringify({bao:Date.now()}));return tra({ok:true,status:"PENDING"})}
+    return tra({ok:false,error:"Bản thử không có chức năng này"})};
+  document.addEventListener("DOMContentLoaded",function(){var d=document.createElement("div");
+    d.style.cssText="position:sticky;top:0;z-index:99;background:#FF8A7A;color:#070E1C;font:700 14px/1.4 sans-serif;padding:8px 12px;text-align:center";
+    d.textContent="BẢN THỬ: không gửi dữ liệu, KHÔNG chuyển tiền thật.";document.body.prepend(d)});
+})();
+</script></head><body><style>
+/* Layout: thư mời dọc khung điện thoại 440px, căn giữa trên desktop; nền xanh đêm theo logo SPAI (#070E1C), chữ sáng, điểm nhấn vàng #FFD45C */
+:root{
+  --bg:#070E1C; --bg2:#0B1A33; --card:#0F1F3A; --ink:#F1F4FA; --ink2:#A9B6CC;
+  --gold:#FFD45C; --gold2:#FFD45C; --gold3:#FFE38A; --line:#2E4470; --ok:#6AF7E8; --warn:#FF8A7A;
+  --btn-bg:#FFD45C; --btn-fg:#070E1C; --soft:#0B1A33; --hl:#182B4D; --grid:#1E2E4D;
+  --f:"Times New Roman",Times,"Liberation Serif",serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{background:var(--bg)}
+body{margin:0;color:var(--ink);font-family:var(--f);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.page{max-width:440px;margin:0 auto;padding-inline:16px;padding-block:0 40px;background:linear-gradient(180deg,var(--bg2),var(--bg) 340px)}
+@media (min-width:520px){body{background:radial-gradient(ellipse at top,#0E1B33,#04070E)}.page{box-shadow:0 0 0 1px var(--line),0 30px 80px rgba(0,0,0,.5);margin-block:24px}}
+.gold{background:linear-gradient(100deg,#F2B93B 0%,#FFD45C 30%,#FFF1B8 48%,#FFD45C 66%,#F2B93B 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cap{font-size:12.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+h1,h2,h3{font-weight:700;margin:0;text-wrap:balance}
+h2{font-size:27px;line-height:1.15}
+h3{font-size:20px}
+p{margin:0}
+.box{border:1px solid var(--line);background:var(--card);border-radius:2px}
+section{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding-block:26px;border-top:1px solid rgba(241,244,250,.12)}
+/* top */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px;border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;min-height:40px}
+.logo svg,.logo img{width:44px;height:44px;display:block;flex:none}
+.ses.pk .no span{font-size:19px;letter-spacing:.03em}
+.ses .gia{font-size:15px;white-space:nowrap;border:1px solid var(--btn-bg);color:var(--btn-bg);padding:2px 8px}
+.ses .goiy{font-size:14.5px;color:var(--ink2)}
+.ses .out{font-size:14.5px;color:var(--ink)}
+.steps3{display:grid;gap:8px;margin:0;padding:0;list-style:none;counter-reset:s}
+.steps3 li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;border:1px solid var(--line);background:var(--card);padding:10px 12px;font-size:16px}
+.steps3 li:before{content:counter(s);width:28px;height:28px;display:grid;place-items:center;background:var(--btn-bg);color:var(--btn-fg);font-weight:700}
+.logo b{font-size:14px;letter-spacing:.14em}
+.logo small{display:block;font-size:11px;letter-spacing:.2em;color:var(--ink2)}
+/* hero */
+.hero{position:relative;margin-inline:-16px;height:400px;overflow:hidden;border-bottom:1px solid var(--line)}
+#agi{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.hero .fallback{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#FFF1B8 0,#FFD45C 9%,rgba(255,212,92,0) 22%),radial-gradient(circle at 50% 45%,rgba(106,247,232,.18),rgba(7,14,28,0) 45%),linear-gradient(180deg,#0B1A33,#070E1C)}
+.hero .stamp{position:absolute;right:10px;bottom:8px;font-size:11px;letter-spacing:.12em;color:rgba(241,244,250,.55)}
+.hero .tagline{position:absolute;left:16px;top:16px;right:16px;display:flex;justify-content:space-between}
+.hero .tagline span{font-size:11.5px;letter-spacing:.24em;border:1px solid var(--line);padding:4px 8px;background:rgba(11,26,51,.75)}
+.title{display:grid;gap:10px;padding-block:22px 6px;text-align:center}
+.title h1{font-size:38px;line-height:1.05;letter-spacing:.01em}
+.title .sub{font-size:17px;color:var(--ink2)}
+.inviter{font-style:italic;color:var(--ink2);text-align:center}
+.cta{display:block;width:100%;text-align:center;font:700 16px var(--f);letter-spacing:.18em;text-transform:uppercase;color:var(--btn-fg);background:var(--btn-bg);border:1px solid var(--btn-bg);padding:15px;cursor:pointer;text-decoration:none}
+.cta:hover{filter:brightness(1.07)}
+.cta.ghost{background:transparent;color:var(--ink)}
+.cta.ghost:hover{color:var(--gold3);filter:none}
+.cta:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+/* facts */
+.facts{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line)}
+.facts div{padding:12px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--card)}
+.facts div:nth-child(2n){border-right:0}.facts div:nth-last-child(-n+2){border-bottom:0}
+.facts b{display:block;font-size:22px;line-height:1.1}
+.facts span{font-size:13px;color:var(--ink2)}
+/* sessions */
+.ses{display:grid;grid-template-columns:58px 1fr;border:1px solid var(--line);background:var(--card)}
+.ses .no{border-right:1px solid var(--line);display:grid;place-items:center;font-size:30px;font-weight:700;background:var(--soft)}
+.ses .no span{background:linear-gradient(180deg,#F1DC9C,#B08A35);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ses .body{padding:12px 14px;display:grid;gap:6px;min-width:0}
+.ses .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.price{font-size:13px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);padding:2px 7px;white-space:nowrap}
+.price.free{background:var(--btn-bg);color:var(--btn-fg);border-color:var(--btn-bg)}
+.ses ul{margin:0;padding-left:18px;color:var(--ink2);font-size:15.5px}
+.ses .meta{font-size:13px;color:var(--gold)}
+/* instructor */
+.coach{display:grid;grid-template-columns:76px 1fr;gap:14px;align-items:center;padding:14px}
+.avatar{width:76px;height:76px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#1E2E4D,#0B1A33);font-size:26px;font-weight:700}
+.avatar span{background:linear-gradient(180deg,#F1DC9C,#B08A35);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* calendar */
+.cal{border:1px solid var(--line);background:var(--soft)}
+.cal-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 10px 8px;border-bottom:1px solid var(--line)}
+.cal-h strong{font-size:19px}
+.cal-h .nav{display:flex;gap:6px}
+.cal-h button{font:600 14px var(--f);border:1px solid var(--line);background:var(--soft);color:var(--ink);min-width:34px;height:34px;padding:0 8px;cursor:pointer}
+.cal-h strong{white-space:nowrap}
+.dow,.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.dow span{font-size:11.5px;letter-spacing:.08em;text-align:center;padding:7px 0;color:var(--ink2);border-bottom:1px solid var(--grid)}
+.grid button{position:relative;aspect-ratio:1/1.05;border:0;border-right:1px solid var(--grid);border-bottom:1px solid var(--grid);background:var(--soft);font:400 15px var(--f);color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:6px;gap:2px}
+.grid button:nth-child(7n){border-right:0}
+.grid button .d{width:30px;height:30px;display:grid;place-items:center;border-radius:50%}
+.grid button.out{color:#5A6A85}
+.grid button.today .d{border:1px solid var(--gold2);color:var(--gold);font-weight:700}
+.grid button:disabled{cursor:not-allowed;color:#3E4C66;background:#08111F}
+.grid button .seat{font-size:10px;color:var(--ink2);white-space:nowrap;max-width:100%;overflow:hidden}
+.grid button.full .seat{color:var(--warn)}
+.grid button.sel .d{background:var(--btn-bg);color:var(--btn-fg);font-weight:700}
+.grid button .tag{position:absolute;top:3px;right:3px;font-size:9.5px;font-weight:700;padding:0 3px;background:var(--btn-bg);color:var(--btn-fg);border:1px solid var(--btn-bg)}
+.picks{display:grid;gap:6px}
+.pick{display:grid;grid-template-columns:74px 1fr auto;gap:8px;align-items:center;border:1px solid var(--line);background:var(--card);padding:8px 10px;font-size:15px}
+.pick b{font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.pick.active{background:var(--hl);box-shadow:inset 3px 0 0 var(--gold2)}
+.pick a{font-size:12.5px;color:var(--gold)}
+.hint{font-size:14px;color:var(--ink2)}
+/* form */
+form{display:grid;gap:12px}
+label{display:grid;gap:5px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+input{font:400 17px var(--f);color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:0;padding:12px;width:100%}
+input[aria-invalid="true"]{border-color:var(--warn);box-shadow:0 0 0 1px var(--warn)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.err{font-size:14px;color:var(--warn);min-height:1em}
+/* pay */
+.pay{display:grid;grid-template-columns:132px 1fr;gap:14px;padding:14px;align-items:center}
+.qr{width:132px;height:132px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;padding:6px}
+.qr img,.qr canvas{width:118px!important;height:118px!important;display:block}
+.qr .empty{font-size:12px;text-align:center;color:var(--ink2);line-height:1.35}
+.pay dl{margin:0;display:grid;gap:4px;font-size:14.5px;min-width:0}
+.pay dt{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.pay dd{margin:0 0 4px;word-break:break-word}
+.amount{font-size:24px;font-weight:700}
+.copy{font:600 12px var(--f);border:1px solid var(--line);background:var(--soft);color:var(--ink);padding:2px 8px;margin-left:6px;cursor:pointer}
+/* modal thanh toán */
+.modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.65);display:flex;align-items:flex-end;justify-content:center;padding:0}
+.sheet{width:100%;max-width:440px;max-height:94vh;overflow:auto;background:var(--bg);border:1px solid var(--line);border-bottom:0;padding:16px 16px calc(20px + env(safe-area-inset-bottom,0px));display:grid;gap:14px;animation:up .25s ease-out}
+@media (min-width:520px){.modal{align-items:center}.sheet{border-bottom:1px solid var(--line)}}
+@keyframes up{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}
+#payBody{display:grid;gap:14px}
+.sheet-h{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.x{font:400 28px/1 var(--f);background:none;border:1px solid var(--line);width:36px;height:36px;cursor:pointer;color:var(--ink)}
+.qrbig{width:212px;height:212px;margin:0 auto;border:1px solid var(--line);background:#fff;padding:8px;display:grid;place-items:center}
+.qrbig img,.qrbig canvas{width:194px!important;height:194px!important;display:block}
+.paylist{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:15px;align-items:baseline}
+.paylist dt{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.paylist dd{margin:0;word-break:break-word}
+.sess{display:grid;gap:4px;font-size:15px;border:1px solid var(--line);background:var(--card);padding:10px 12px}
+/* nút Chuyển khoản → chọn app ngân hàng (kiểu Zalo) */
+.qrbtns{display:grid;grid-template-columns:1fr auto;gap:8px;max-width:330px;width:100%;margin:-4px auto 0}
+.qrbtns button{font:600 15px var(--f);border:1px solid var(--line);padding:11px 12px;cursor:pointer}
+.btn-bank{background:var(--btn-bg);color:var(--btn-fg);border-color:var(--btn-bg)!important;letter-spacing:.04em}
+.btn-save{background:var(--soft);color:var(--ink);font-size:13px!important}
+.qrbtns button:disabled{opacity:.35;cursor:wait}
+.qrnote{margin:-6px auto 0;max-width:330px;text-align:center;font-size:13px;line-height:1.4;color:var(--gold);font-style:italic}
+.qrwait{display:grid;place-items:center;gap:10px;text-align:center;font-size:13.5px;color:var(--ink2);padding:10px}
+.qrwait .dot{width:14px;height:14px}
+.qr .empty,.qr .hint,.qrbig .hint,.qrbig .qrwait{color:#3A4660} /* chữ nằm trong ô QR nền trắng */
+.banks{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.65);display:flex;align-items:flex-end;justify-content:center}
+@media (min-width:520px){.banks{align-items:center}}
+.banks .sheet{gap:10px}
+.bank-q{font:16px var(--f);width:100%;border:1px solid var(--line);padding:10px 12px;background:var(--soft);color:var(--ink)}
+.bank-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bank{display:grid;justify-items:center;gap:5px;padding:10px 4px 8px;border:1px solid var(--line);background:var(--soft);cursor:pointer;font:13px/1.25 var(--f);color:var(--ink);text-align:center;position:relative;min-height:104px}
+.bank img{width:44px;height:44px;border-radius:10px;object-fit:cover;background:#eee}
+.bank .tag{position:absolute;top:4px;right:4px;font-size:10px;letter-spacing:.04em;background:var(--btn-bg);color:var(--btn-fg);padding:1px 5px}
+.bank:active{background:var(--hl)}
+.bank-note{margin:0;font-size:13px;color:var(--ink2);line-height:1.45}
+/* nhóm Zalo sau khi thanh toán */
+.zalo{border:1px solid var(--line);background:var(--card);padding:14px;display:grid;gap:10px;justify-items:center;text-align:center}
+.zalo .qrz{width:196px;height:196px;display:grid;place-items:center;background:#fff;padding:8px}
+.zalo .qrz img,.zalo .qrz canvas{width:180px!important;height:180px!important}
+.zalo a.cta{text-decoration:none;display:block;width:100%}
+.pending{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);background:var(--hl);padding:10px 12px;font-size:14.5px}
+.pending button{font:600 13px var(--f);border:1px solid var(--btn-bg);background:var(--btn-bg);color:var(--btn-fg);padding:6px 10px;cursor:pointer;white-space:nowrap}
+.waiting{display:flex;gap:10px;align-items:center;margin:0;font-size:14px;border:1px dashed var(--gold);padding:10px 12px;background:var(--hl)}
+.dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--gold);animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.1)}}
+/* done */
+.done{padding:16px;display:grid;gap:10px;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.done h3{color:var(--gold3)}
+.done a{color:var(--gold3)}
+.demo{font-size:12.5px;border:1px dashed var(--line);padding:6px 10px;text-align:center;color:var(--ink2)}
+footer{font-size:13px;color:var(--ink2);display:grid;gap:4px;padding-top:22px;border-top:1px solid var(--line)}
+footer b{color:var(--ink);letter-spacing:.06em}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.gia2{display:grid;gap:10px}.gia2 div{border:1px solid var(--line);background:var(--card);padding:14px 16px}.gia2 b{display:block;font-size:30px;line-height:1.15;color:var(--gold)}.gia2 span{font-size:15.5px;color:var(--ink2)}.gia2 h3{margin-bottom:4px}
+.anh{margin:0;display:grid;gap:6px}.anh img{width:100%;height:auto;display:block;border:1px solid var(--line)}.anh figcaption{font-size:14.5px;color:var(--ink2)}
+.tay{list-style:none;margin:0;padding:0;border:1px solid var(--line);background:var(--card)}.tay li{padding:10px 14px;border-top:1px solid var(--grid)}.tay li:first-child{border-top:0}.tay b{display:block}.tay span{font-size:15px;color:var(--ink2)}
+section a:not(.cta){color:var(--gold)}
+</style>
+<div class="page">
+  <header class="top">
+    <div class="logo" id="logoBox">
+      <img src="assets/spai-logo.svg" alt="SPAI" width="44" height="44">
+      <div><b>SPAI</b><small>GIẢI PHÁP CÔNG NGHỆ</small></div>
+    </div>
+    <span class="cap">Thư mời</span>
+  </header>
+  <div class="hero" aria-label="Hình 3D trí tuệ nhân tạo tổng quát">
+    <div class="fallback"></div>
+    <canvas id="agi"></canvas>
+    <div class="tagline"><span>ONLINE · 5 BUỔI</span><span>21:00 – 23:00</span></div>
+    <span class="stamp">by AI</span>
+  </div>
+  <div class="title">
+    <span class="cap">Khoá thực hành chuyên sâu</span>
+    <h1 class="gold">Thiết lập AI Agent System Action</h1>
+    <p class="sub">5 buổi trong một tháng, đi từ câu lệnh đầu tiên đến hệ thống chạy thật, rồi vào Thế giới OPC với vai người mua hoặc người bán.</p>
+  </div>
+  <p class="inviter" style="padding-block:6px 18px">SPAI trân trọng kính mời Anh/Chị tham dự khoá thực hành do <b style="font-style:normal">JACK TON</b> trực tiếp hướng dẫn.</p>
+  <a class="cta" href="dang-ky/">Đăng ký khoá học</a>
+  <a class="cta ghost" href="phan-lop/" style="margin-top:10px">Làm bài test 10 phút</a>
+  <p class="hint" style="text-align:center;margin-top:6px">Bài test giúp giảng viên chuẩn bị đúng trình độ của bạn. Đăng ký trước, làm test sau cũng được.</p>
+  <section style="margin-top:26px">
+    <h2 class="gold">Một khoá, hai mức học phí</h2>
+    <div class="gia2">
+      <div><h3>Cá nhân</h3><b>3.500.000đ</b><span>Cả khoá 5 buổi, một người học.</span></div>
+      <div><h3>Doanh nghiệp</h3><b>7.300.000đ</b><span>Cả khoá 5 buổi, tối đa 5 người cùng một doanh nghiệp.</span></div>
+    </div>
+    <p class="hint">Học phí chưa gồm VAT. Cá nhân và doanh nghiệp học cùng một nội dung.</p>
+    <div class="facts">
+      <div><b class="gold">5 buổi</b><span>mỗi buổi 120 phút, 21:00 – 23:00</span></div>
+      <div><b class="gold">1 tháng</b><span>bạn tự chọn 5 ngày bất kỳ trong tuần</span></div>
+      <div><b class="gold">12 lab</b><span>thực hành ngay trong trình duyệt</span></div>
+      <div><b class="gold">6 sổ tay</b><span>công cụ kỹ thuật, từng bước có hình</span></div>
+    </div>
+    <p class="hint">Học trực tuyến qua Jitsi Meet. Mọi nội dung đều dạy và làm trên lớp; về nhà chỉ làm bài tập project để luyện lại.</p>
+  </section>
+  <section>
+    <h2 class="gold">5 buổi học</h2>
+    <article class="ses"><div class="no"><span>1</span></div><div class="body">
+      <h3>Giao việc cho AI như giao cho người</h3>
+      <ul><li>Chọn đúng AI: Claude, ChatGPT, Gemini</li><li>Viết câu lệnh đủ 5 phần</li><li>Đọc tệp, bảng tính và kiểm số liệu</li></ul>
+      <p class="out"><b>Mang về:</b> sổ tay AI có 3 câu lệnh mẫu, bảng đơn đã kiểm, hồ sơ một trang.</p></div></article>
+    <figure class="anh"><img src="assets/hinh-cau-lenh.jpg" alt="So sánh hai cách giao cùng một việc cho ChatGPT: câu ngắn và câu lệnh đủ 5 phần" loading="lazy"><figcaption>Hình trong bài Buổi 1: cùng một việc, câu lệnh ngắn thì AI tự nghĩ ra giá, câu lệnh đủ 5 phần thì đúng giá.</figcaption></figure>
+    <article class="ses"><div class="no"><span>2</span></div><div class="body">
+      <h3>Trợ lý riêng và kho kiến thức</h3>
+      <ul><li>Tạo trợ lý trả lời theo tài liệu của bạn</li><li>Dạy trợ lý hỏi lại khi thiếu, chuyển người thật khi cần</li><li>Tìm đúng tài liệu rồi mới trả lời (RAG)</li></ul>
+      <p class="out"><b>Mang về:</b> trợ lý riêng đã qua ba bài thử và bộ 10 câu hỏi kiểm.</p></div></article>
+    <article class="ses"><div class="no"><span>3</span></div><div class="body">
+      <h3>Quy trình tự chạy, gọn nhẹ</h3>
+      <ul><li>Terminal, Git, GitHub và Claude Code</li><li>Quy trình tự động có người duyệt với n8n</li><li>Đo và giảm chi phí AI</li></ul>
+      <p class="out"><b>Mang về:</b> trang giới thiệu trên GitHub, một quy trình, một Skill, bảng đo trước và sau.</p></div></article>
+    <article class="ses"><div class="no"><span>4</span></div><div class="body">
+      <h3>Nối công cụ, giữ người duyệt</h3>
+      <ul><li>Bên trong một agent và vòng lặp công cụ</li><li>API, webhook, MCP với Google Trang tính</li><li>Rào chắn và ma trận phân quyền</li></ul>
+      <p class="out"><b>Mang về:</b> webhook nhận đơn, hiến chương agent, ma trận phân quyền.</p></div></article>
+    <article class="ses"><div class="no"><span>5</span></div><div class="body">
+      <h3>Đội agent, vận hành và Thế giới OPC</h3>
+      <ul><li>Chia việc cho nhiều agent</li><li>Docker, PostgreSQL, Nginx, máy chủ, sao lưu</li><li>Một vòng mua và một vòng bán trên Thế giới OPC</li></ul>
+      <p class="out"><b>Mang về:</b> nhật ký agent có sao lưu, hai vòng giao dịch thử, bài trình bày cuối khoá.</p></div></article>
+  </section>
+  <section>
+    <h2 class="gold">Sổ tay công cụ, từng bước có hình</h2>
+    <p class="hint">Mỗi cuốn ghi rõ gõ lệnh gì, thấy gì là đúng và cách gỡ khi báo lỗi.</p>
+    <ul class="tay">
+      <li><b>GitHub</b><span>Tạo kho, đẩy tệp, nhánh, gỡ xung đột, đăng trang web</span></li>
+      <li><b>Docker</b><span>Đóng gói ứng dụng, giữ dữ liệu, chạy nhiều dịch vụ cùng lúc</span></li>
+      <li><b>Máy chủ</b><span>Đăng nhập bằng khoá, tạo người dùng, khoá cửa, kiểm sức khoẻ</span></li>
+      <li><b>Nginx</b><span>Phục vụ trang web, chuyển tiếp ứng dụng, HTTPS, giới hạn truy cập</span></li>
+      <li><b>Cơ sở dữ liệu</b><span>Thiết kế bảng, bốn lệnh cơ bản, ghép bảng, giao dịch</span></li>
+      <li><b>PostgreSQL</b><span>pgAdmin, phân quyền cho agent, chỉ mục, sao lưu và khôi phục</span></li>
+    </ul>
+    <figure class="anh"><img src="assets/hinh-docker.jpg" alt="Hướng dẫn chạy ứng dụng bằng Docker, có đánh số từng bước" loading="lazy"><figcaption>Một hình trong sổ tay Docker, dựng từ kết quả chạy lệnh thật.</figcaption></figure>
+  </section>
+  <section>
+    <h2 class="gold">Đích đến: Thế giới OPC</h2>
+    <figure class="anh"><img src="assets/hinh-tg-opc.jpg" alt="Bản đồ Thế giới OPC, mỗi toà nhà là một doanh nghiệp" loading="lazy"><figcaption>Bản đồ Thế giới OPC, mỗi toà nhà là một doanh nghiệp. Ảnh chụp bản thử ngày 22/12/2026.</figcaption></figure>
+    <p>Buổi 5 đưa bạn vào bản đồ để gửi một yêu cầu mua và so báo giá, rồi dựng toà của mình và chào giá. Những gì làm ở bốn buổi trước là thứ bạn mang vào dùng.</p>
+  </section>
+  <section>
+    <span class="cap">Người hướng dẫn thực hành</span>
+    <div class="box coach"><div class="avatar"><span>JT</span></div>
+      <div><h3 class="gold" style="font-size:24px;letter-spacing:.08em">JACK TON</h3><p class="hint">Kiến trúc sư hệ thống AI Agentic AtinCaptain · SPAI</p></div></div>
+  </section>
+  <section>
+    <h2 class="gold">Ba bước để vào học</h2>
+    <ol class="steps3">
+      <li><span><a href="dang-ky/">Đăng ký</a>: chọn cá nhân hoặc doanh nghiệp, rồi chọn 5 ngày học.</span></li>
+      <li><span>Chuyển khoản qua mã QR. Hệ thống tự xác nhận khi tiền về.</span></li>
+      <li><span>Nhận email có lịch 5 buổi, link phòng học và <b>Mã đăng ký</b>. Dùng mã này cùng số điện thoại để mở giáo trình tại <a href="https://ai-lab.acgentic.com">ai-lab.acgentic.com</a>.</span></li>
+    </ol>
+    <a class="cta" href="dang-ky/">Đăng ký khoá học</a>
+  </section>
+  <section>
+    <h2 class="gold">Điều khoản khoá học</h2>
+    <div class="box" style="padding:14px 16px"><ul style="margin:0;padding-left:18px;display:grid;gap:6px;color:var(--ink2);font-size:15.5px">
+      <li>Khoá gồm <b>5 buổi trong một tháng</b> kể từ buổi đầu, học vào ngày bạn chọn, kể cả cuối tuần.</li>
+      <li>Lịch chỉ được giữ khi đã chuyển khoản thành công. Đăng ký chưa chuyển khoản sau <b>24 giờ</b> sẽ tự huỷ.</li>
+      <li>Hoàn <b>100%</b> học phí nếu báo trước buổi 1. Sau buổi 1 không hoàn; cần đổi ngày các buổi còn lại thì gọi SPAI.</li>
+      <li>Giáo trình mở từ lúc nhận học phí đến hết 7 ngày sau buổi cuối.</li>
+      <li>Cần xuất hoá đơn: tích chọn khi đăng ký và điền mã số thuế. Học phí chưa gồm VAT.</li>
+      <li>Học viên các gói BB, P2P, 2M đã đăng ký trước vẫn học hết quyền lợi đã mua.</li>
+    </ul></div>
+  </section>
+  <footer>
+    <img src="assets/spai-logo.svg" alt="SPAI" width="56" height="56" style="margin-bottom:6px;display:block">
+    <b>CÔNG TY TNHH GIẢI PHÁP CÔNG NGHỆ SPAI</b>
+    <span>MST 0111718780 · Số 21, ngõ 6 đường Sa Đôi, phường Đại Mỗ, Hà Nội</span>
+    <span>Hotline 0974 393 727 · Phòng học trực tuyến Jitsi Meet</span>
+  </footer>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ============ 3D AGI (Three.js) ============ */
+(function agi(){
+  const cv=document.getElementById("agi");
+  if(!window.THREE){cv.hidden=true;return}
+  let r;try{r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){cv.hidden=true;return}
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  r.setPixelRatio(Math.min(devicePixelRatio,2));
+  const scene=new THREE.Scene(), cam=new THREE.PerspectiveCamera(36,1,0.1,100);cam.position.set(0,0.2,9);
+  scene.add(new THREE.AmbientLight(0xF3E9FF,0.9));
+  const key=new THREE.DirectionalLight(0xFFF2D0,1.3);key.position.set(4,5,6);scene.add(key);
+  const rim=new THREE.PointLight(0xC9B4F0,1.6,30);rim.position.set(-5,-2,3);scene.add(rim);
+  const core=new THREE.PointLight(0xFFD27A,2.4,9);scene.add(core);
+  const root=new THREE.Group();scene.add(root);
+  // lõi vàng
+  const heart=new THREE.Mesh(new THREE.IcosahedronGeometry(0.62,3),new THREE.MeshStandardMaterial({color:0xE8C26A,emissive:0xB0801E,emissiveIntensity:.75,metalness:.9,roughness:.25}));root.add(heart);
+  // vỏ pha lê
+  const shell=new THREE.Mesh(new THREE.IcosahedronGeometry(1.55,1),new THREE.MeshPhysicalMaterial({color:0xF4EEFF,metalness:.05,roughness:.08,transmission:.9,thickness:.6,transparent:true,opacity:.55,clearcoat:1,clearcoatRoughness:.05}));root.add(shell);
+  const wire=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(1.57,1)),new THREE.LineBasicMaterial({color:0xC9A24A,transparent:true,opacity:.75}));root.add(wire);
+  // vòng quỹ đạo vàng
+  const gold=new THREE.MeshStandardMaterial({color:0xD7B25E,metalness:1,roughness:.22,emissive:0x4A3408,emissiveIntensity:.25});
+  const rings=[[2.25,.018,[1.2,0,.3]],[2.6,.012,[.4,.9,0]],[2.95,.01,[-.6,.3,1]]].map(([R,t,rot])=>{const m=new THREE.Mesh(new THREE.TorusGeometry(R,t,16,160),gold);m.rotation.set(...rot);root.add(m);return m});
+  // mạng agent: nút + sợi sáng
+  const nodes=[],N=9,ng=new THREE.SphereGeometry(.085,24,24),nm=new THREE.MeshPhysicalMaterial({color:0xFFFFFF,roughness:.05,transmission:.6,clearcoat:1,emissive:0xE9D6A0,emissiveIntensity:.35});
+  for(let i=0;i<N;i++){const m=new THREE.Mesh(ng,nm);const a=i/N*Math.PI*2,R=2.25+(i%3)*.35;m.userData={a,R,s:.18+(i%4)*.05,y:(i%3-1)*.55};root.add(m);nodes.push(m)}
+  const lg=new THREE.BufferGeometry(),lp=new Float32Array(N*2*3);lg.setAttribute("position",new THREE.BufferAttribute(lp,3));
+  const links=new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:0xB08A35,transparent:true,opacity:.55}));root.add(links);
+  // bụi sao
+  const sg=new THREE.BufferGeometry(),sp=new Float32Array(240*3);for(let i=0;i<sp.length;i++)sp[i]=(Math.random()-.5)*12;sg.setAttribute("position",new THREE.BufferAttribute(sp,3));
+  scene.add(new THREE.Points(sg,new THREE.PointsMaterial({color:0xB08A35,size:.03,transparent:true,opacity:.7})));
+  let drag=0,last=null,spin=0;
+  cv.addEventListener("pointerdown",e=>{last=e.clientX});addEventListener("pointerup",()=>last=null);
+  cv.addEventListener("pointermove",e=>{if(last!==null){drag+=(e.clientX-last)*.006;last=e.clientX}});
+  function size(){const w=cv.clientWidth,h=cv.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+  addEventListener("resize",size);size();
+  const t0=performance.now();
+  (function loop(){const t=(performance.now()-t0)/1000;spin+=(reduce?0:.0035);
+    root.rotation.y=spin+drag;root.rotation.x=Math.sin(t*.3)*.08;
+    heart.scale.setScalar(1+Math.sin(t*2)*.04);rings.forEach((m,i)=>m.rotation.z+=reduce?0:.002*(i+1));
+    nodes.forEach((m,i)=>{const u=m.userData,a=u.a+t*u.s*(reduce?0:1);m.position.set(Math.cos(a)*u.R,u.y+Math.sin(a*1.3)*.25,Math.sin(a)*u.R*.55)});
+    for(let i=0;i<N;i++){const a=nodes[i].position,b=i%3===0?{x:0,y:0,z:0}:nodes[(i+1)%N].position;lp.set([a.x,a.y,a.z,b.x,b.y,b.z],i*6)}lg.attributes.position.needsUpdate=true;
+    r.render(scene,cam);requestAnimationFrame(loop)})();
+})();
+</script>
+</body></html>

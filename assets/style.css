@@ -224,3 +224,29 @@ footer{border-top:1px solid var(--line);color:var(--sub);font-size:13px;padding:
 .cong-x{position:absolute;right:12px;top:10px;background:none;border:0;color:var(--sub);font-size:18px;cursor:pointer}
 .lessons li .khoa-ic{color:var(--sub);font-size:12px;margin-top:2px}
 .lessons li.mo .khoa-ic{color:var(--green)}
+
+/* Khoá 5 buổi + sổ tay công cụ */
+.chip.ai5{color:#04201E;background:var(--teal);border-color:var(--teal);font-weight:700}
+section.blk h3{margin:26px 0 8px;scroll-margin-top:76px}
+section.blk>h2+h3{margin-top:6px}
+ol.buoc,ul.cham,ul.tich{list-style:none;padding:0;margin:8px 0 14px}
+ol.buoc>li{counter-increment:b;position:relative;padding:5px 0 5px 42px}
+ol.buoc>li:before{content:counter(b);position:absolute;left:0;top:4px;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#1B1400;font-weight:800;font-size:14px;display:grid;place-items:center}
+ul.cham>li,ul.tich>li{position:relative;padding:3px 0 3px 26px}
+ul.cham>li:before{content:"";position:absolute;left:8px;top:14px;width:7px;height:7px;border-radius:50%;background:var(--teal)}
+ul.tich>li:before{content:"";position:absolute;left:3px;top:9px;width:13px;height:13px;border:2px solid var(--sub);border-radius:4px}
+p.dung{border-left:4px solid var(--green);background:rgba(123,228,149,.08);padding:10px 14px;border-radius:0 10px 10px 0;margin:10px 0}
+.lab-khung{border:1px solid var(--teal);border-radius:14px;padding:4px 16px 16px;margin:18px 0;background:var(--card2);scroll-margin-top:76px}
+.lab-khung>h3{margin-top:14px;color:var(--teal)}
+.tbl code,li code,p code{overflow-wrap:anywhere}
+.trang-chu{padding:28px 20px 60px}
+.nut-hang{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 0}
+.nut-hang .btn{text-decoration:none}
+.lessons.buoi li+li a{border-top-color:var(--line);border-radius:0 0 10px 10px}
+.lessons.buoi b{font-size:18px}
+.lessons.so-tay{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px}
+.lessons.so-tay li a{background:var(--card2);border-color:var(--line);height:100%}
+.lessons.lab-ds{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:4px 12px}
+.goi-cu summary{cursor:pointer;font-weight:700}
+details.blk{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 26px;scroll-margin-top:76px}
+@media(max-width:640px){.code pre{padding-top:38px}details.blk{padding:14px}}

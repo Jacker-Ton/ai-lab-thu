@@ -1,0 +1,163 @@
+{
+  "active": false,
+  "name": "Don com trua - ban tap",
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "id": "a1",
+      "name": "Bấm để chạy thử",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "a2",
+      "name": "5 đơn mẫu",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "jsCode": "return [\n {khach:'Chị Lan', sdt:'0912 345 678', tien:450000, noi_dung:'đặt 10 phần cơm gà'},\n {khach:'Anh Tuấn', sdt:'987654321', tien:0, noi_dung:'cơm cá giá bao nhiêu'},\n {khach:'Cô Hoa', sdt:'0903111222', tien:1350000, noi_dung:'đặt 30 phần cho công ty'},\n {khach:'Chị Lan', sdt:'0912345678', tien:450000, noi_dung:'đặt 10 phần cơm gà'},\n {khach:'Minh', sdt:'0977888999', tien:0, noi_dung:'cơm hôm qua bị nguội, tôi khiếu nại'},\n].map(json => ({ json }));"
+      }
+    },
+    {
+      "id": "a3",
+      "name": "Làm sạch, bỏ trùng",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const daCo = new Set();\nconst ra = [];\nfor (const { json } of $input.all()) {\n  let sdt = json.sdt.replace(/\\D/g, '');\n  if (sdt.length === 9) sdt = '0' + sdt;\n  const khoa = sdt + json.noi_dung;\n  if (daCo.has(khoa)) continue;\n  daCo.add(khoa);\n  ra.push({ json: { ...json, sdt } });\n}\nreturn ra;"
+      }
+    },
+    {
+      "id": "a4",
+      "name": "Cần người xem?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "or",
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.tien }}",
+              "rightValue": 1000000,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            },
+            {
+              "id": "c2",
+              "leftValue": "={{ $json.noi_dung }}",
+              "rightValue": "khiếu nại",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "a5",
+      "name": "Chờ người duyệt",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        900,
+        -110
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "a6",
+      "name": "Ghi bảng tính",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        900,
+        110
+      ],
+      "parameters": {}
+    }
+  ],
+  "connections": {
+    "Bấm để chạy thử": {
+      "main": [
+        [
+          {
+            "node": "5 đơn mẫu",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "5 đơn mẫu": {
+      "main": [
+        [
+          {
+            "node": "Làm sạch, bỏ trùng",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Làm sạch, bỏ trùng": {
+      "main": [
+        [
+          {
+            "node": "Cần người xem?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cần người xem?": {
+      "main": [
+        [
+          {
+            "node": "Chờ người duyệt",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Ghi bảng tính",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}
