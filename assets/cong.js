@@ -1,12 +1,12 @@
 /* SPAI AI Lab — cổng đăng nhập học viên (BOSS duyệt 08/12/2026, phương án A + 9 mục (a))
  * - Học viên: Mã đăng ký (email xác nhận) + SĐT đã đăng ký → Apps Script kiểm tab "Đăng ký" (đã CK, còn hạn) → trả khoá gói.
- * - Khoá 5 buổi dùng khoá AI5. Học viên gói cũ vẫn xem bài gói cũ; gói cao xem được gói thấp (2M ⊃ P2P ⊃ BB). Quản trị viên: mật khẩu riêng → xem hết.
+ * - Bài dùng khoá AI5. Quản trị viên: mật khẩu riêng → xem hết.
  * - Phiên giữ 7 ngày (không quá hạn học), không giới hạn thiết bị. Nội dung bài giải mã ngay trên trình duyệt (AES-GCM).
  */
 (function(){
 "use strict";
-var CFG=window.SPAI_CONG||{}, KEY="spai-ailab-phien", HANG={BB:1,P2P:2,"2M":3};
-var TEN_GOI={AI5:"Khoá AI Agent 5 buổi",BB:"BB · Basic Begin",P2P:"P2P · Project Practice Pro","2M":"2M · Master Mind"};
+var CFG=window.SPAI_CONG||{}, KEY="spai-ailab-phien";
+var TEN_GOI={AI5:"Khoá AI Agent 5 buổi"};
 function $(s,r){return (r||document).querySelector(s)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
@@ -61,7 +61,7 @@ function moHop(){
     d.addEventListener("click",function(e){if(e.target===d)dongHop()});}
   var p=docPhien();
   d.innerHTML='<div class="cong-the"><button class="cong-x" type="button" aria-label="Đóng">✕</button>'+(p?
-    '<h3>Tài khoản</h3><p><b>'+esc(p.ten)+'</b><br>'+(p.admin?'Quản trị viên — xem toàn bộ bài học':esc(TEN_GOI[p.goi]||p.goi)+(p.cacGoi.length>1?' · xem được: '+esc(p.cacGoi.join(", ")):''))+'</p><p class="hint">Phiên đăng nhập đến '+ngayVN(p.hetHan)+(p.hanHoc?' · hạn học đến '+esc(p.hanHoc.split("-").reverse().join("/")):"")+'.</p><button class="btn ghost" type="button" id="cong-ra">Đăng xuất</button>'
+    '<h3>Tài khoản</h3><p><b>'+esc(p.ten)+'</b><br>'+(p.admin?'Quản trị viên — xem toàn bộ bài học':esc(TEN_GOI[p.goi]||p.goi))+'</p><p class="hint">Phiên đăng nhập đến '+ngayVN(p.hetHan)+(p.hanHoc?' · hạn học đến '+esc(p.hanHoc.split("-").reverse().join("/")):"")+'.</p><button class="btn ghost" type="button" id="cong-ra">Đăng xuất</button>'
     :'<h3>Đăng nhập học viên</h3>'+bieuMau())+'</div>';
   d.hidden=false;$(".cong-x",d).onclick=dongHop;
   if(p)$("#cong-ra",d).onclick=dangXuat; else ganBieuMau(d,function(){location.reload()});
@@ -73,11 +73,10 @@ function capNhatMenu(){
   var p=docPhien(),n=$("#cong-nut");
   if(n){n.textContent=p?("👤 "+(p.admin?"Quản trị":(p.ten||"Học viên").split(" ").pop())+" · "+(p.admin?"tất cả":p.goi==="AI5"?"5 buổi":p.goi)):"Đăng nhập";n.onclick=function(e){e.preventDefault();moHop()};}
   Array.prototype.forEach.call(document.querySelectorAll(".cong-mo"),function(a){a.onclick=function(e){e.preventDefault();moHop()}});
-  var cu=$("#goi-cu");if(cu){cu.hidden=!(p&&!p.admin&&HANG[p.goi]);if(!cu.hidden)cu.open=true;}   // chỉ học viên đã mua gói cũ mới thấy bài gói cũ
   Array.prototype.forEach.call(document.querySelectorAll("li[data-goi]"),function(li){
     var g=li.getAttribute("data-goi"),ok=duocXem(p,li.getAttribute("data-khoa")||g);
     li.classList.toggle("mo",ok);if(!li.querySelector(".khoa-ic")){var s=document.createElement("small");s.className="khoa-ic";li.querySelector("a>span:last-child").appendChild(s)}
-    li.querySelector(".khoa-ic").textContent=ok?"✓ Đã mở":g==="AI5"?"🔒 Dành cho học viên":"🔒 Cần đăng nhập gói "+g+(HANG[g]<3?" trở lên":"");
+    li.querySelector(".khoa-ic").textContent=ok?"✓ Đã mở":"🔒 Dành cho học viên";
   });
 }
 
@@ -94,12 +93,10 @@ function khungKhoa(goiBai,tieuDe,noiDung,coForm){
 }
 function moBai(){
   var tag=$("#khoa-bai");if(!tag)return;
-  var g=JSON.parse(tag.textContent),p=docPhien(),ma=g.khoa||g.goi,moi=g.goi==="AI5";capNhatMenu();
-  var ten=TEN_GOI[g.goi]||g.goi,len=HANG[g.goi]<3?" (hoặc gói cao hơn)":"";
-  if(!p) return khungKhoa(g.goi,moi?"Bài này dành cho học viên khoá 5 buổi":"Buổi này dành cho học viên gói "+esc(ten)+len,'<p>Đăng nhập bằng <b>Mã đăng ký</b> trong email xác nhận và <b>số điện thoại</b> đã đăng ký. Mã chỉ mở được sau khi đã chuyển khoản học phí.</p>',true);
+  var g=JSON.parse(tag.textContent),p=docPhien(),ma=g.khoa||g.goi;capNhatMenu();
+  if(!p) return khungKhoa(g.goi,"Bài này dành cho học viên khoá 5 buổi",'<p>Đăng nhập bằng <b>Mã đăng ký</b> trong email xác nhận và <b>số điện thoại</b> đã đăng ký. Mã chỉ mở được sau khi đã chuyển khoản học phí.</p>',true);
   if(!duocXem(p,ma)){
-    if(moi){khungKhoa(g.goi,"Bài này thuộc khoá 5 buổi",'<p>Tài khoản <b>'+esc(p.ten)+'</b> đang học gói <b>'+esc(TEN_GOI[p.goi]||p.goi)+'</b>. Bài của gói này nằm ở <a href="'+CFG.up+'index.html#goi-cu">cuối trang lộ trình</a>.</p><p><a href="#" class="btn ghost" id="cong-khac">Đăng nhập mã khác</a></p>',false);}
-    else     khungKhoa(g.goi,"Buổi này thuộc gói "+esc(ten),'<p>Tài khoản <b>'+esc(p.ten)+'</b> đang học gói <b>'+esc(TEN_GOI[p.goi]||p.goi)+'</b>, xem được các buổi của gói '+esc(p.cacGoi.join(", "))+'.</p><p><a href="#" class="btn ghost" id="cong-khac">Đăng nhập mã khác</a></p>',false);
+    khungKhoa(g.goi,"Bài này thuộc khoá 5 buổi",'<p>Tài khoản <b>'+esc(p.ten)+'</b> chưa có quyền xem khoá 5 buổi.</p><p><a class="btn" href="https://ai-practical.acgentic.com/dang-ky/">Đăng ký học</a> <a href="#" class="btn ghost" id="cong-khac">Đăng nhập mã khác</a></p>',false);
     $("#cong-khac").onclick=function(e){e.preventDefault();localStorage.removeItem(KEY);moBai()};
     return;
   }
