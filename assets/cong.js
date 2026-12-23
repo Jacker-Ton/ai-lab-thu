@@ -73,6 +73,7 @@ function capNhatMenu(){
   var p=docPhien(),n=$("#cong-nut");
   if(n){n.textContent=p?("👤 "+(p.admin?"Quản trị":(p.ten||"Học viên").split(" ").pop())+" · "+(p.admin?"tất cả":p.goi==="AI5"?"5 buổi":p.goi)):"Đăng nhập";n.onclick=function(e){e.preventDefault();moHop()};}
   Array.prototype.forEach.call(document.querySelectorAll(".cong-mo"),function(a){a.onclick=function(e){e.preventDefault();moHop()}});
+  var cu=$("#goi-cu");if(cu){cu.hidden=!(p&&!p.admin&&HANG[p.goi]);if(!cu.hidden)cu.open=true;}   // chỉ học viên đã mua gói cũ mới thấy bài gói cũ
   Array.prototype.forEach.call(document.querySelectorAll("li[data-goi]"),function(li){
     var g=li.getAttribute("data-goi"),ok=duocXem(p,li.getAttribute("data-khoa")||g);
     li.classList.toggle("mo",ok);if(!li.querySelector(".khoa-ic")){var s=document.createElement("small");s.className="khoa-ic";li.querySelector("a>span:last-child").appendChild(s)}
